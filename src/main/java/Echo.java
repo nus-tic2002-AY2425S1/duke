@@ -8,6 +8,8 @@ public class Echo {
 
         Scanner sc = new Scanner(System.in);
         String userInput;
+        String[] tasks = new String[100];
+        int taskCounter = 0;
 
         while (true) {
             userInput = sc.nextLine();
@@ -18,8 +20,19 @@ public class Echo {
                 System.out.println("________________________________");
                 break;
             }
+            else if (userInput.equalsIgnoreCase("list")) {
+                System.out.println("________________________________");
+                for (int i = 0; i < taskCounter; i++) {
+                    System.out.println(i+1 + ". " + tasks[i]);
+                }
+                System.out.println("________________________________");
+            }
             else  {
-                System.out.println(userInput);
+                tasks[taskCounter] = userInput;
+                System.out.println("________________________________");
+                System.out.println("added: " + userInput);
+                System.out.println("________________________________");
+                taskCounter++;
             }
         }
 
